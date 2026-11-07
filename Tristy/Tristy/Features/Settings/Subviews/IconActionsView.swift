@@ -47,6 +47,7 @@ struct IconChoice: View {
                 .labelStyle(.iconOnly)
                 .contentTransition(.symbolEffect)
         }
+        .help("Change which icon appears in this position")
         .popover(isPresented: $showPopover) {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(availableChoices) { icon in
@@ -67,6 +68,8 @@ struct IconChoice: View {
                 }
             }
             .padding(5)
+            .frame(minWidth: 220, idealWidth: 260, maxWidth: .infinity,
+                   minHeight: 200, idealHeight: 240, maxHeight: .infinity)
         }
 #endif
     }

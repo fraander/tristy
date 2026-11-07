@@ -52,11 +52,17 @@ struct GroceryListSection: View {
     var canExpand: Bool
     
     var countCompleted: Int {
-        groceries
-            .filter { $0.isCompleted }
-            .count
+        let listInt = list.rawValue
+        let predicate: Predicate<Grocery> = #Predicate { $0.list == listInt && $0.completed == 1 }
+        let descriptor = FetchDescriptor<Grocery>(predicate: predicate)
+        return (try? modelContext.fetchCount(descriptor)) ?? 0
     }
-    var countTotal: Int { groceries.count }
+    var countTotal: Int {
+        let listInt = list.rawValue
+        let predicate: Predicate<Grocery> = #Predicate { $0.list == listInt }
+        let descriptor = FetchDescriptor<Grocery>(predicate: predicate)
+        return (try? modelContext.fetchCount(descriptor)) ?? 0
+    }
     var completionProgress: Double { Double(countCompleted) / Double(countTotal) }
     
     func completionFilter(for grocery: Grocery) -> Bool {
@@ -124,8 +130,8 @@ struct GroceryListSection: View {
             ForEach(sort()) { grocery in
 //                if !grocery.titleOrEmpty.isEmpty {
                     GroceryListRow(grocery: grocery)
-                        .id(grocery.id)
-                        .listRowSeparator(grocery == groceries.last ? .hidden : .visible)
+                    .id(grocery.id)
+                    .listRowSeparator(grocery == groceries.last ? .hidden : .visible)
 //                }
             }
         }
@@ -176,13 +182,13 @@ struct GroceryListSection: View {
                 gauge
             }
 
-            #if os(macOS)
+//            #if os(macOS)
             if predicate {
                 Image(systemName: Symbols.expanded)
                     .rotationEffect(isExpanded ? .degrees(0) : .degrees(-90))
                     .transition(.scale)
             }
-            #endif
+//            #endif
         }
         .animation(.easeInOut, value: predicate)
         .animation(.easeInOut, value: selectPredicate)
@@ -253,3 +259,4 @@ struct GroceryListSection: View {
         UserDefaults.standard.set(false, forKey: Settings.CollapsibleSections.key)
     }
 }
+

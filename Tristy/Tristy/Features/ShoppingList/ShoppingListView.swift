@@ -13,7 +13,6 @@ struct ShoppingListView: View {
     @Environment(\.modelContext) var modelContext
     @Environment(Router.self) var router
     
-    @Query var stores: [GroceryStore]
     @SceneStorage("storeFilter") var storeFilter: [String] = []
     
     var showingLists: [GroceryList]
@@ -36,6 +35,10 @@ struct ShoppingListView: View {
             }
 #if os(iOS)
 #endif
+        }
+        .onKeyPress(.escape) {
+            router.selectedGroceries.removeAll()
+            return .handled
         }
         .scrollContentBackground(.hidden)
         //        .listStyle(.plain)

@@ -64,6 +64,8 @@ struct StoreBrowserRow: View {
         }
         .sheet(isPresented: $showEdit) {
             StoreAdderSheet(existingStore: store)
+                .frame(minWidth: 280, idealWidth: 320, maxWidth: .infinity,
+                       minHeight: 220, idealHeight: 280, maxHeight: .infinity)
 #if os(iOS)
                 .navigationTransition(.zoom(sourceID: "zoom_\(store.persistentModelID)", in: namespace))
             #endif
@@ -155,6 +157,8 @@ struct StoreAdderSheet: View {
     @State var newSymbol = Symbols.basket
     @State var newColor: Color = SymbolColor.moro.color
     
+    @FocusState private var titleFocused: Bool
+    
     var iconsScroll: some View {
         // grid of symbols, choose 50ish great ones to represent different national grocery stores
         ScrollView(.vertical) {
@@ -216,6 +220,7 @@ struct StoreAdderSheet: View {
     
     var closeButton: some View {
         Button(role: .close) { dismiss() }
+            .keyboardShortcut(.cancelAction)
     }
     
     var submitButton: some View {
@@ -239,6 +244,7 @@ struct StoreAdderSheet: View {
             dismiss()
         }
         .disabled(newTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        .keyboardShortcut(.defaultAction)
     }
     
     var body: some View {
@@ -263,6 +269,7 @@ struct StoreAdderSheet: View {
                     TextField("Title", text: $newTitle)
                         .textFieldStyle(.roundedBorder)
                         .multilineTextAlignment(.center)
+                        .focused($titleFocused)
                     
                     ColorPicker("Color", selection: $newColor, supportsOpacity: false)
                         .labelsHidden()
@@ -303,6 +310,9 @@ struct StoreAdderSheet: View {
 #endif
             }
         }
+        .defaultFocus($titleFocused, true)
+        .frame(minWidth: 420, idealWidth: 520, maxWidth: .infinity,
+               minHeight: 360, idealHeight: 480, maxHeight: .infinity)
     }
 }
 
@@ -317,7 +327,8 @@ struct StoreAdder: View {
         .matchedTransitionSource(id: "add", in: namespace)
         .sheet(isPresented: $showNewStore) {
             StoreAdderSheet()
-                .frame(minHeight: 420)
+                .frame(minWidth: 420, idealWidth: 520, maxWidth: .infinity,
+                       minHeight: 360, idealHeight: 480, maxHeight: .infinity)
 #if os(iOS)
                 .navigationTransition(.zoom(sourceID: "add", in: namespace))
             #endif

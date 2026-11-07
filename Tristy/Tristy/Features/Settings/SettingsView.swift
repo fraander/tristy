@@ -62,7 +62,11 @@ struct SettingsView: View {
         }
         #else
         NavigationStack {
-            content
+            VStack {
+                content
+            }
+            .frame(minWidth: 480, idealWidth: 480, maxWidth: 480,
+                   minHeight: 600, maxHeight: .infinity)
         }
         #endif
     }

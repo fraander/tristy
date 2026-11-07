@@ -2,8 +2,13 @@ import SwiftData
 import SwiftUI
 
 struct TristyToolbar: ToolbarContent {
-    @Environment(\.modelContext) private var modelContext
     @Environment(Router.self) private var router
+    @Query private var allGroceries: [Grocery]
+    
+    private var selection: [Grocery] {
+        allGroceries.filter { router.selectedGroceries.contains($0.persistentModelID) }
+    }
+    
 #if os(iOS)
     @Environment(\.editMode) private var editMode
 #endif
@@ -35,30 +40,17 @@ struct TristyToolbar: ToolbarContent {
     
     var body: some ToolbarContent {
         if isEditing || isMac {
-            let selected = router.selectedGroceries
-            let fetchedAll = try? modelContext.fetch(FetchDescriptor<Grocery>())
-            let fetched = fetchedAll?.filter { selected.contains($0.persistentModelID) }
-            let allPinned =
-            (fetched ?? []).allSatisfy { $0.isPinned || $0.listEnum != .active }
-            let allComplete =
-            !(fetched ?? []).isEmpty
-            && (fetched ?? []).allSatisfy { $0.isCompleted }
+            let allComplete = selection.allComplete
             
             ToolbarSpacer(.fixed, placement: morePlacement)
             
             ToolbarItemGroup(placement: morePlacement) {
                 ForEach(GroceryList.allCases) { list in
                     Button(list.name, systemImage: list.symbolName) {
-                        fetched?.forEach {
-                            if allPinned || !$0.isPinned
-                                || $0.listEnum != .active
-                            {
-                                $0.setList(list)
-                                router.selectedGroceries.remove($0.id)
-                            }
-                        }
+                        router.moveSelection(to: list)
                     }
-                    .disabled(router.selectedGroceries.isEmpty)
+                    .disabled(!router.hasSelection)
+                    .help("Move selection to \(list.name)")
                 }
             }
             
@@ -66,20 +58,19 @@ struct TristyToolbar: ToolbarContent {
             
             ToolbarItem(placement: morePlacement) {
                 Button("Toggle completed", systemImage: Symbols.complete) {
-                    fetched?.forEach {
-                        $0.setCompleted(to: !allComplete)
-                        router.selectedGroceries.remove($0.id)
-                    }
+                    router.toggleSelectionCompleted()
                 }
                 .symbolVariant(.circle)
                 .symbolVariant(allComplete ? .fill : .none)
                 .tint(allComplete ? .mint : .accent)
-                .disabled(router.selectedGroceries.isEmpty)
+                .disabled(!router.hasSelection)
+                .help(allComplete ? "Mark selection incomplete" : "Mark selection complete")
             }
             
 #if os(macOS)
             ToolbarItem(placement: morePlacement) {
                 StoresFilterMenu()
+                    .help("Filter by store")
             }
 #endif
         } else {
@@ -100,25 +91,8 @@ struct TristyToolbar: ToolbarContent {
             }
         } else {
             ToolbarItem(placement: .topBarLeading) {
-                Button("Info", systemImage: Symbols.info) {
-                    if !router.selectedGroceries.isEmpty {
-                        
-                        let r = router.selectedGroceries
-                        let all = try? modelContext.fetch(FetchDescriptor<Grocery>())
-                        let items = (all ?? []).filter { r.contains($0.persistentModelID) }
-                        
-                        if router.selectedGroceries.count == 1 {
-                            if let first = items.first {
-                                router.presentSheet(
-                                    .grocery(.single(first))
-                                )
-                            }
-                        } else if router.selectedGroceries.count > 1 {
-                            router.presentSheet(.grocery(.bulk(items)))
-                        }
-                    }
-                }
-                .disabled(router.selectedGroceries.isEmpty)
+                Button("Info", systemImage: Symbols.info) { router.presentInfoForSelection() }
+                    .disabled(!router.hasSelection)
             }
         }
         

@@ -109,13 +109,13 @@ class Grocery {
 }
 
 extension Grocery {
-    func getGroceriesForIDs(_ groceries: Set<PersistentIdentifier>, router: Router, in modelContext: ModelContext) -> [Grocery] {
-        
-        let selected = router.selectedGroceries
-        let all = try? modelContext.fetch(FetchDescriptor<Grocery>())
-        let fetched = (all ?? []).filter { selected.contains($0.persistentModelID) }
+    func getGroceriesForIDs(router: Router, in modelContext: ModelContext) -> [Grocery] {
+        let ids = router.selectedGroceries
+        let fetched: [Grocery] = ids.compactMap { id in
+            modelContext.model(for: id) as? Grocery
+        }
         if fetched.isEmpty {
-            print("Could not fetch for IDs: \(groceries)")
+            print("Could not fetch for IDs: \(router.selectedGroceries)")
         }
         return fetched
     }
@@ -161,4 +161,3 @@ extension Grocery {
         Grocery(list: .archive, title: "Canned Beans", completed: true, notes: "Black beans and chickpeas")
     ]
 }
-

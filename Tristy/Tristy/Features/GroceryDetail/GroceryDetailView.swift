@@ -48,6 +48,7 @@ struct GroceryDetailView: View {
     
     @State var showingDeleteConfirmation = false
     @State var selection = AttributedTextSelection()
+    @FocusState private var titleFocused: Bool
     
     // MARK: - Consensus helpers for bulk editing
     var consensusCompleted: Bool? {
@@ -312,6 +313,7 @@ struct GroceryDetailView: View {
             
             if !isBulkMode {
                 TextField("Title", text: titleBinding)
+                    .focused($titleFocused)
             }
             
             // Using consensus bindings for bulk editing support for category, store, and list.
@@ -336,7 +338,9 @@ struct GroceryDetailView: View {
                         category.rawValue,
                         systemImage: category.symbolName
                     )
+                    #if os(iOS)
                     .tint(category.color)
+                    #endif
                     .symbolVariant(.fill)
                     .tag(category)
                     
@@ -393,12 +397,16 @@ struct GroceryDetailView: View {
                 
                 ForEach(stores) { store in
                     Label(store.nameOrEmpty, systemImage: store.symbolOrDefault)
+                    #if os(iOS)
                         .tint(store.colorOrDefault)
+                    #endif
                         .tag(store as GroceryStore?)
                 }
                 
                 Label(nilStore.nameOrEmpty, systemImage: nilStore.symbolOrDefault)
+#if os(iOS)
                     .tint(nilStore.colorOrDefault)
+                #endif
                     .tag(nilStore as GroceryStore?)
             } label: {
                 Label(
@@ -429,7 +437,9 @@ struct GroceryDetailView: View {
             )) {
                 ForEach(GroceryList.allCases) { list in
                     Label(list.name, systemImage: list.symbolName)
+                    #if os(iOS)
                         .tint(list.color)
+                    #endif
                         .tag(list)
                 }
             } label: {
@@ -510,6 +520,10 @@ struct GroceryDetailView: View {
             
             Button(role: .destructive) { showingDeleteConfirmation = true }
                 .labelStyle(.tintedIcon(icon: .red, text: .primary))
+            #if os(macOS)
+                .buttonStyle(.borderedProminent)
+                .tint(.pink)
+            #endif
                 .confirmationDialog(
                     "Are you sure you would like to delete?",
                     isPresented: $showingDeleteConfirmation,
@@ -527,6 +541,7 @@ struct GroceryDetailView: View {
             ToolbarItem(placement: .cancellationAction) {
                 // Cancel: Do NOT clear selectedGroceries here. Only dismiss.
                 Button(role: .cancel) { dismiss() }
+                    .keyboardShortcut(.cancelAction)
             }
             
             ToolbarItem(placement: .confirmationAction) {
@@ -534,6 +549,7 @@ struct GroceryDetailView: View {
                     saveChanges()
                 }
                 .disabled((groceries.first?.workingTitle.isEmpty ?? true))
+                .keyboardShortcut(.defaultAction)
             }
             
             ToolbarItem(placement: .principal) {
@@ -548,18 +564,26 @@ struct GroceryDetailView: View {
             Form {
                 contents
             }
+            .formStyle(.grouped)
             .toolbar { toolbar }
             .animation(.easeInOut, value: (groceries.first?.workingList ?? .active) == .active)
         }
+        .defaultFocus($titleFocused, true)
 #elseif os(macOS)
         ScrollView {
             VStack(alignment: .leading) { contents }
                 .padding()
                 .padding()
+                .padding()
         }
-        .background { BackgroundView() }
+        .background {
+            BackgroundView()
+        }
         .toolbar { toolbar }
         .animation(.easeInOut, value: (groceries.first?.workingList ?? .active) == .active)
+        .frame(minWidth: 520, maxWidth: .infinity,
+               minHeight: 420, maxHeight: .infinity)
+        .defaultFocus($titleFocused, true)
 #endif
     }
     
@@ -707,4 +731,5 @@ struct GroceryDetailView: View {
             )
         }
 }
+
 

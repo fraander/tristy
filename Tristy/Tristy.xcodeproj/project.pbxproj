@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0107932630437E77003AC2B7 /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0107932530437E73003AC2B7 /* SharedContainer.swift */; };
+		0107932730438658003AC2B7 /* AddGroceryIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0107932330437C43003AC2B7 /* AddGroceryIntent.swift */; };
 		012211FC2E11E7B600E86987 /* GroceryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012211FB2E11E7B400E86987 /* GroceryStore.swift */; };
 		012A80E92DFBE782005B4B70 /* GroceryListRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012A80E82DFBE782005B4B70 /* GroceryListRow.swift */; };
 		012A80EC2DFBE8F0005B4B70 /* Grocery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012A80EB2DFBE8EE005B4B70 /* Grocery.swift */; };
@@ -57,6 +59,7 @@
 		01D5051F2DFCE6D4003B8DBF /* LabelStyle+IconTintLabelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01D5051E2DFCE53C003B8DBF /* LabelStyle+IconTintLabelStyle.swift */; };
 		01E5C1692DFBFFC6007C9B38 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E5C1682DFBFFC3007C9B38 /* SettingsView.swift */; };
 		01E5C16C2DFC08B3007C9B38 /* CloudKitSyncMonitor in Frameworks */ = {isa = PBXBuildFile; productRef = 01E5C16B2DFC08B3007C9B38 /* CloudKitSyncMonitor */; };
+		01E84C86304CC3CC007DC0FF /* Collection+Grocery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E84C85304CC3C9007DC0FF /* Collection+Grocery.swift */; };
 		01EAC6172E00A28300363718 /* GroceryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01EAC6162E00A28000363718 /* GroceryDetailView.swift */; };
 		01F1F6CF2EFF82AB00C76BA4 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F1F6CE2EFF82A800C76BA4 /* SampleData.swift */; };
 		01F31D922E11F13800AE8B14 /* SymbolPicker in Frameworks */ = {isa = PBXBuildFile; productRef = 01F31D912E11F13800AE8B14 /* SymbolPicker */; };
@@ -66,6 +69,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0107932330437C43003AC2B7 /* AddGroceryIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGroceryIntent.swift; sourceTree = "<group>"; };
+		0107932530437E73003AC2B7 /* SharedContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedContainer.swift; sourceTree = "<group>"; };
 		012211FB2E11E7B400E86987 /* GroceryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryStore.swift; sourceTree = "<group>"; };
 		012A80E82DFBE782005B4B70 /* GroceryListRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryListRow.swift; sourceTree = "<group>"; };
 		012A80EB2DFBE8EE005B4B70 /* Grocery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Grocery.swift; sourceTree = "<group>"; };
@@ -114,6 +119,7 @@
 		01D5051B2DFCE0BE003B8DBF /* DataActionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataActionsView.swift; sourceTree = "<group>"; };
 		01D5051E2DFCE53C003B8DBF /* LabelStyle+IconTintLabelStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LabelStyle+IconTintLabelStyle.swift"; sourceTree = "<group>"; };
 		01E5C1682DFBFFC3007C9B38 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		01E84C85304CC3C9007DC0FF /* Collection+Grocery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collection+Grocery.swift"; sourceTree = "<group>"; };
 		01EAC6162E00A28000363718 /* GroceryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryDetailView.swift; sourceTree = "<group>"; };
 		01F1F6CE2EFF82A800C76BA4 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
 		01F31D932E11F3B100AE8B14 /* StoreActionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreActionsView.swift; sourceTree = "<group>"; };
@@ -138,6 +144,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0107932430437C54003AC2B7 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				0107932330437C43003AC2B7 /* AddGroceryIntent.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
 		012A80EA2DFBE8EA005B4B70 /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -239,6 +253,7 @@
 		01FB15652F952FD3001025B4 /* Util Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				01E84C85304CC3C9007DC0FF /* Collection+Grocery.swift */,
 				01C044162E04E5E900B51C2E /* Array+Codable.swift */,
 			);
 			path = "Util Extensions";
@@ -345,8 +360,10 @@
 				01CC18922DFBAC3900BCD8A5 /* Components */,
 				01FB15672F953085001025B4 /* Features */,
 				01FB15632F952F93001025B4 /* Core */,
+				0107932430437C54003AC2B7 /* Intents */,
 				BD1360A12BFD365500468A01 /* TristyApp.swift */,
 				0158DBF13003C75C00FD3676 /* AppView.swift */,
+				0107932530437E73003AC2B7 /* SharedContainer.swift */,
 				01CBC59D2DFB818600E5B891 /* ContentView.swift */,
 			);
 			path = Tristy;
@@ -439,6 +456,7 @@
 				01F31D942E11F3B100AE8B14 /* StoreActionsView.swift in Sources */,
 				0175FB502F6F41A00020E3F6 /* TristyToolbar.swift in Sources */,
 				01A438A72DFF6FA700679DDB /* FocusOption.swift in Sources */,
+				0107932630437E77003AC2B7 /* SharedContainer.swift in Sources */,
 				01F1F6CF2EFF82AB00C76BA4 /* SampleData.swift in Sources */,
 				017E8D2D2E013FA3001D42FF /* View+numbersOnly.swift in Sources */,
 				012D949C2E04DBA8000CEEB4 /* IconActionsView.swift in Sources */,
@@ -469,11 +487,13 @@
 				01A438AC2DFF7CD800679DDB /* GroceryListSection.swift in Sources */,
 				0158DBFE30040D7400FD3676 /* InfoButtonView.swift in Sources */,
 				01C0441D2E04E8A700B51C2E /* GroceryList.swift in Sources */,
+				0107932730438658003AC2B7 /* AddGroceryIntent.swift in Sources */,
 				01A438A22DFF699500679DDB /* View+symbolToggleEffect.swift in Sources */,
 				0175FB462F6F3D840020E3F6 /* AddBarService.swift in Sources */,
 				01EAC6172E00A28300363718 /* GroceryDetailView.swift in Sources */,
 				012A80EC2DFBE8F0005B4B70 /* Grocery.swift in Sources */,
 				01CBC5BA2DFBA20800E5B891 /* View+readSize.swift in Sources */,
+				01E84C86304CC3CC007DC0FF /* Collection+Grocery.swift in Sources */,
 				01AEED522E11BB50007C516A /* SortActionsView.swift in Sources */,
 				01CC18BE2DFBC6E900BCD8A5 /* Metrics.swift in Sources */,
 				0158DC0030040D7700FD3676 /* GroceryListButtonsView.swift in Sources */,

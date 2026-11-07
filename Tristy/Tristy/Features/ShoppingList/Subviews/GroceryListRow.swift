@@ -70,9 +70,12 @@ struct GroceryListRow: View {
                 .labelStyle(.iconOnly)
         }
         .contextMenu {
-            Section { GroceryListButtonsView(grocery: grocery) }
-            Section { InfoButtonView(showInfo: $showInfo, grocery: grocery, namespace: namespace) }
+            Section { GroceryListButtonsView(grocery: grocery).labelStyle(.titleAndIcon) }
+            Section { InfoButtonView(showInfo: $showInfo, grocery: grocery, namespace: namespace).labelStyle(.titleAndIcon) }
         }
+#if os(macOS)
+        .textSelection(.enabled)
+#endif
         .font(.system(.body, design: .rounded))
         .task {
             // track value before editing
