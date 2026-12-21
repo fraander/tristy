@@ -5,10 +5,10 @@
 //  Created by frank on 12/19/26.
 //
 
-import WidgetKit
-import SwiftUI
-import SwiftData
 import AppIntents
+import SwiftData
+import SwiftUI
+import WidgetKit
 
 struct GroceryWidgetItem: Identifiable, Hashable {
     let id: String
@@ -34,26 +34,28 @@ struct ToggleGroceryIntent: AppIntent {
     
     func perform() async throws -> some IntentResult {
         let context = ModelContext(SharedContainer.container)
-        let descriptor = FetchDescriptor<Grocery>()
-        let allGroceries = try context.fetch(descriptor)
+        let allGroceries = try context.fetch(FetchDescriptor<Grocery>())
         
-        if let grocery = allGroceries.first(where: { groceryWidgetID(for: $0) == groceryID }) {
-            let completedTitle = grocery.title
-            grocery.setCompleted(to: true)
-            try context.save()
-            
-            let remainingActiveCount = try context.fetch(FetchDescriptor<Grocery>())
-                .filter { $0.listEnum == .active && !$0.isCompleted }
-                .count
-            
-            await GroceryLiveActivityManager.syncAfterCheckingOff(
-                remainingCount: remainingActiveCount,
-                completedTitle: completedTitle
-            )
-            
-            WidgetCenter.shared.reloadTimelines(ofKind: "GroceryListWidget")
+        guard let grocery = allGroceries.first(where: { groceryWidgetID(for: $0) == groceryID }) else {
+            return .result()
         }
         
+        let completedTitle = grocery.title?.trimmingCharacters(in: .whitespacesAndNewlines)
+        grocery.setCompleted(to: true)
+        try context.save()
+        
+        let remainingActiveCount = allGroceries.filter { item in
+            guard item.listEnum == .active && !item.isCompleted else { return false }
+            let trimmed = (item.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            return !trimmed.isEmpty
+        }.count
+        
+        await GroceryLiveActivityManager.syncAfterCheckingOff(
+            remainingCount: remainingActiveCount,
+            completedTitle: completedTitle?.isEmpty == false ? completedTitle : nil
+        )
+        
+        WidgetCenter.shared.reloadTimelines(ofKind: "GroceryListWidget")
         return .result()
     }
 }
@@ -84,15 +86,13 @@ struct GroceryListProvider: TimelineProvider {
     
     func getTimeline(in context: Context, completion: @escaping (Timeline<GroceryListEntry>) -> Void) {
         let entry = loadEntry()
-        // Refresh periodically as a safety net; AddGroceryIntent and ToggleGroceryIntent also trigger an immediate reload.
         let nextRefresh = Calendar.current.date(byAdding: .minute, value: 30, to: .now) ?? .now.addingTimeInterval(1800)
         completion(Timeline(entries: [entry], policy: .after(nextRefresh)))
     }
     
     private func loadEntry() -> GroceryListEntry {
         let context = ModelContext(SharedContainer.container)
-        let descriptor = FetchDescriptor<Grocery>()
-        let allGroceries = (try? context.fetch(descriptor)) ?? []
+        let allGroceries = (try? context.fetch(FetchDescriptor<Grocery>())) ?? []
         
         let activeItems: [GroceryWidgetItem] = allGroceries
             .filter { $0.listEnum == .active && !$0.isCompleted }
@@ -116,16 +116,24 @@ struct GroceryListWidgetView: View {
     
     private var columnCount: Int {
         switch family {
-            case .systemMedium, .systemLarge: 2
-            default: 1
+            case .systemSmall:
+                1
+            case .systemMedium, .systemLarge, .systemExtraLargePortrait:
+                2
+            case .systemExtraLarge:
+                3
+            default:
+                1
         }
     }
     
     private var maxVisibleItems: Int {
         switch family {
             case .systemSmall: 3
-            case .systemMedium: 8   // 2 columns x 4 rows
-            case .systemLarge: 20   // 2 columns x 10 rows
+            case .systemMedium: 6
+            case .systemLarge: 14
+            case .systemExtraLargePortrait: 20
+            case .systemExtraLarge: 24
             default: 4
         }
     }
@@ -152,6 +160,7 @@ struct GroceryListWidgetView: View {
                     Text("\(entry.totalActiveCount)")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        .monospacedDigit()
                 }
             }
             
@@ -187,27 +196,16 @@ struct GroceryListWidgetView: View {
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
+                        .monospacedDigit()
                 }
                 
                 Spacer(minLength: 0)
                 
                 if let addURL = URL(string: "tristy://add-grocery") {
                     Link(destination: addURL) {
-                        Image(systemName: "plus")
-                            .font(.caption.weight(.semibold))
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(.tint, in: Capsule())
-                            .foregroundStyle(.white)
+                        AddButton()
                     }
                 }
-                
-//                Button(intent: OpenAddGroceryIntent()) {
-//                    Image(systemName: "plus")
-//                        .font(.caption.weight(.semibold))
-//                }
-//                .buttonStyle(.borderedProminent)
-//                .controlSize(.small)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -224,7 +222,13 @@ struct GroceryListWidget: Widget {
         }
         .configurationDisplayName("Grocery List")
         .description("View active groceries, overflow count, and add a new item.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies([
+            .systemSmall,
+            .systemMedium,
+            .systemLarge,
+            .systemExtraLarge,
+            .systemExtraLargePortrait
+        ])
     }
 }
 
@@ -281,3 +285,25 @@ struct GroceryListWidget: Widget {
         totalActiveCount: 13
     )
 }
+
+#if os(iOS) || os(visionOS)
+#Preview("Extra Large", as: .systemExtraLarge) {
+    GroceryListWidget()
+} timeline: {
+    GroceryListEntry(
+        date: .now,
+        items: (1...18).map { GroceryWidgetItem(id: "\($0)", title: "Item \($0)") },
+        totalActiveCount: 20
+    )
+}
+
+#Preview("Extra Large Portrait", as: .systemExtraLargePortrait) {
+    GroceryListWidget()
+} timeline: {
+    GroceryListEntry(
+        date: .now,
+        items: (1...16).map { GroceryWidgetItem(id: "\($0)", title: "Item \($0)") },
+        totalActiveCount: 18
+    )
+}
+#endif

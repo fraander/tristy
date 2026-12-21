@@ -69,11 +69,14 @@ struct TristyWidgetLiveActivity: Widget {
             HStack(spacing: 12) {
                 Image(systemName: "cart.fill")
                     .font(.title3)
+                    .foregroundStyle(Color.accentColor)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("^[\(context.state.remainingCount) item](inflect: true) left")
+                    Text("\(context.state.remainingCount) left")
                         .font(.headline)
+                        .foregroundStyle(.primary)
+                        .monospacedDigit()
                     if let last = context.state.lastCompletedTitle, !last.isEmpty {
-                        Text("Last checked \(last)")
+                        Text("Checked off \(last)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
@@ -81,29 +84,44 @@ struct TristyWidgetLiveActivity: Widget {
                 }
                 Spacer()
                 Text(context.attributes.listTitle)
-                    .font(.caption)
+                    .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
             }
             .padding()
-            .activityBackgroundTint(.black.opacity(0.75))
-            .activitySystemActionForegroundColor(.white)
+            .widgetAccentable() // lets tinted/accented modes tint the cart icon cleanly
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Label("^[\(context.state.remainingCount) item](inflect: true) left", systemImage: "cart")
-                        .font(.headline)
+                    HStack(spacing: 6) {
+                        Image(systemName: "cart.fill")
+                            .font(.subheadline)
+                            .foregroundStyle(.tint)
+                        Text("\(context.state.remainingCount) left")
+                            .font(.headline.weight(.semibold))
+                            .monospacedDigit()
+                            .lineLimit(1)
+                    }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Text(context.attributes.listTitle)
-                        .font(.caption)
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if let last = context.state.lastCompletedTitle, !last.isEmpty {
-                        Text("Last checked \(last)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
+                        HStack(spacing: 5) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                            Text("Checked off \(last)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .truncationMode(.tail)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 2)
                     }
                 }
             } compactLeading: {
@@ -132,8 +150,8 @@ struct TristyWidgetLiveActivity: Widget {
     )
     
     GroceryShoppingAttributes.ContentState(
-        remainingCount: 0,
-        lastCompletedTitle: "Onions"
+        remainingCount: 1,
+        lastCompletedTitle: "Apples"
     )
     
     GroceryShoppingAttributes.ContentState(
