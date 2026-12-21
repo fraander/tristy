@@ -32,6 +32,15 @@ struct AddGroceryIntent: AppIntent {
     @Parameter(title: "Grocery", requestValueDialog: "What grocery do you want to add to your list?")
     var grocery: String
     
+    // Helps iOS/Siri understand how the intent behaves
+    static var openAppWhenRun: Bool = true
+    
+    // Adds a clean sentence in the Shortcuts app
+    static var parameterSummary: some ParameterSummary {
+        Summary("Add \(\.$grocery) to Tristy")
+    }
+    
+    
     func perform() async throws -> some ProvidesDialog {
         let context = ModelContext(SharedContainer.container) 
         

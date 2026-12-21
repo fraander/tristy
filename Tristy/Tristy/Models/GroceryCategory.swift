@@ -8,7 +8,6 @@
 import FoundationModels
 import SwiftUI
 
-@Generable
 enum GroceryCategory: String, CaseIterable, RawRepresentable, Identifiable {
     case produce = "Produce"
     case meat = "Meat & Seafood"

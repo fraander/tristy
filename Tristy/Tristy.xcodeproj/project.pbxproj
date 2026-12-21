@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -14,6 +14,22 @@
 		012A80EC2DFBE8F0005B4B70 /* Grocery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012A80EB2DFBE8EE005B4B70 /* Grocery.swift */; };
 		012D949C2E04DBA8000CEEB4 /* IconActionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012D949B2E04DBA1000CEEB4 /* IconActionsView.swift */; };
 		01377A982F9716A800820B9C /* StoresFilterMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01377A972F9716A800820B9C /* StoresFilterMenu.swift */; };
+		0148F3D330D78AAE00FAEF47 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0148F3D230D78AAE00FAEF47 /* WidgetKit.framework */; };
+		0148F3D530D78AAE00FAEF47 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0148F3D430D78AAE00FAEF47 /* SwiftUI.framework */; };
+		0148F3E630D78AAF00FAEF47 /* TristyWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0148F3D030D78AAE00FAEF47 /* TristyWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0148F3ED30D78B3C00FAEF47 /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0107932530437E73003AC2B7 /* SharedContainer.swift */; };
+		0148F3F030D78B6F00FAEF47 /* GroceryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012211FB2E11E7B400E86987 /* GroceryStore.swift */; };
+		0148F3F130D78B7F00FAEF47 /* SortOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 018E04452F81F12100FBF755 /* SortOrder.swift */; };
+		0148F3F230D78B9A00FAEF47 /* Symbols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01CBC5B32DFB979600E5B891 /* Symbols.swift */; };
+		0148F3F330D78BA400FAEF47 /* GroceryList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C0441C2E04E8A700B51C2E /* GroceryList.swift */; };
+		0148F3F430D78BAB00FAEF47 /* GroceryImportance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C0441A2E04E88300B51C2E /* GroceryImportance.swift */; };
+		0148F3F630D78CD200FAEF47 /* SymbolPicker in Frameworks */ = {isa = PBXBuildFile; productRef = 0148F3F530D78CD200FAEF47 /* SymbolPicker */; };
+		0148F40630D78E5500FAEF47 /* Grocery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012A80EB2DFBE8EE005B4B70 /* Grocery.swift */; };
+		0148F40730D78E6400FAEF47 /* GroceryCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C0441E2E04E8DE00B51C2E /* GroceryCategory.swift */; };
+		0148F40830D78E8500FAEF47 /* Grocery+findForID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0148F40430D78E3E00FAEF47 /* Grocery+findForID.swift */; };
+		0148F40930D78F9C00FAEF47 /* AddGroceryIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0107932330437C43003AC2B7 /* AddGroceryIntent.swift */; };
+		0148F41A30D8B0B900FAEF47 /* OpenAddGroceryIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0148F41930D8B0B900FAEF47 /* OpenAddGroceryIntent.swift */; };
+		0148F41B30D8B0B900FAEF47 /* OpenAddGroceryIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0148F41930D8B0B900FAEF47 /* OpenAddGroceryIntent.swift */; };
 		0158DBF23003C75C00FD3676 /* AppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0158DBF13003C75C00FD3676 /* AppView.swift */; };
 		0158DBF630040C5400FD3676 /* SheetSwitchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0158DBF530040C5400FD3676 /* SheetSwitchView.swift */; };
 		0158DBF830040D6800FD3676 /* CheckboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0158DBF730040D6800FD3676 /* CheckboxView.swift */; };
@@ -68,6 +84,30 @@
 		BD1360A22BFD365500468A01 /* TristyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD1360A12BFD365500468A01 /* TristyApp.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		0148F3E430D78AAF00FAEF47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BD13605D2BFD359200468A01 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0148F3CF30D78AAE00FAEF47;
+			remoteInfo = TristyWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0148F3E730D78AAF00FAEF47 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0148F3E630D78AAF00FAEF47 /* TristyWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		0107932330437C43003AC2B7 /* AddGroceryIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGroceryIntent.swift; sourceTree = "<group>"; };
 		0107932530437E73003AC2B7 /* SharedContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedContainer.swift; sourceTree = "<group>"; };
@@ -76,6 +116,12 @@
 		012A80EB2DFBE8EE005B4B70 /* Grocery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Grocery.swift; sourceTree = "<group>"; };
 		012D949B2E04DBA1000CEEB4 /* IconActionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconActionsView.swift; sourceTree = "<group>"; };
 		01377A972F9716A800820B9C /* StoresFilterMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoresFilterMenu.swift; sourceTree = "<group>"; };
+		0148F3D030D78AAE00FAEF47 /* TristyWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TristyWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0148F3D230D78AAE00FAEF47 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		0148F3D430D78AAE00FAEF47 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		0148F3EC30D78AF100FAEF47 /* TristyWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TristyWidgetExtension.entitlements; sourceTree = "<group>"; };
+		0148F40430D78E3E00FAEF47 /* Grocery+findForID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Grocery+findForID.swift"; sourceTree = "<group>"; };
+		0148F41930D8B0B900FAEF47 /* OpenAddGroceryIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAddGroceryIntent.swift; sourceTree = "<group>"; };
 		0158DBF13003C75C00FD3676 /* AppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppView.swift; sourceTree = "<group>"; };
 		0158DBF530040C5400FD3676 /* SheetSwitchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetSwitchView.swift; sourceTree = "<group>"; };
 		0158DBF730040D6800FD3676 /* CheckboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxView.swift; sourceTree = "<group>"; };
@@ -130,7 +176,38 @@
 		BDF1555F2BFD3F0100CAA145 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0148F3EA30D78AAF00FAEF47 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 0148F3CF30D78AAE00FAEF47 /* TristyWidgetExtension */;
+		};
+		0148F41830D8AE9700FAEF47 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				LiveActivity/GroceryLiveActivity.swift,
+			);
+			target = BD1360642BFD359200468A01 /* Tristy */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0148F3D630D78AAE00FAEF47 /* TristyWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (0148F41830D8AE9700FAEF47 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 0148F3EA30D78AAF00FAEF47 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = TristyWidget; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		0148F3CD30D78AAE00FAEF47 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0148F3D530D78AAE00FAEF47 /* SwiftUI.framework in Frameworks */,
+				0148F3D330D78AAE00FAEF47 /* WidgetKit.framework in Frameworks */,
+				0148F3F630D78CD200FAEF47 /* SymbolPicker in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BD1360622BFD359200468A01 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -147,6 +224,7 @@
 		0107932430437C54003AC2B7 /* Intents */ = {
 			isa = PBXGroup;
 			children = (
+				0148F41930D8B0B900FAEF47 /* OpenAddGroceryIntent.swift */,
 				0107932330437C43003AC2B7 /* AddGroceryIntent.swift */,
 			);
 			path = Intents;
@@ -172,6 +250,15 @@
 			children = (
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		0148F3D130D78AAE00FAEF47 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0148F3D230D78AAE00FAEF47 /* WidgetKit.framework */,
+				0148F3D430D78AAE00FAEF47 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		01B850642FF94DDF000823BC /* Samples */ = {
@@ -203,6 +290,7 @@
 				01CBC5AD2DFB8B1600E5B891 /* TristySheet.swift */,
 				0158DBF530040C5400FD3676 /* SheetSwitchView.swift */,
 				0158DC0530040E6800FD3676 /* GrocerySectionView.swift */,
+				0148F40430D78E3E00FAEF47 /* Grocery+findForID.swift */,
 			);
 			path = Router;
 			sourceTree = "<group>";
@@ -334,7 +422,10 @@
 		BD13605C2BFD359200468A01 = {
 			isa = PBXGroup;
 			children = (
+				0148F3EC30D78AF100FAEF47 /* TristyWidgetExtension.entitlements */,
 				BD1360672BFD359200468A01 /* Tristy */,
+				0148F3D630D78AAE00FAEF47 /* TristyWidget */,
+				0148F3D130D78AAE00FAEF47 /* Frameworks */,
 				BD1360662BFD359200468A01 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -343,6 +434,7 @@
 			isa = PBXGroup;
 			children = (
 				BD1360652BFD359200468A01 /* Tristy.app */,
+				0148F3D030D78AAE00FAEF47 /* TristyWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -372,6 +464,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0148F3CF30D78AAE00FAEF47 /* TristyWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0148F3EB30D78AAF00FAEF47 /* Build configuration list for PBXNativeTarget "TristyWidgetExtension" */;
+			buildPhases = (
+				0148F3CC30D78AAE00FAEF47 /* Sources */,
+				0148F3CD30D78AAE00FAEF47 /* Frameworks */,
+				0148F3CE30D78AAE00FAEF47 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0148F3D630D78AAE00FAEF47 /* TristyWidget */,
+			);
+			name = TristyWidgetExtension;
+			packageProductDependencies = (
+				0148F3F530D78CD200FAEF47 /* SymbolPicker */,
+			);
+			productName = TristyWidgetExtension;
+			productReference = 0148F3D030D78AAE00FAEF47 /* TristyWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		BD1360642BFD359200468A01 /* Tristy */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = BD1360742BFD359300468A01 /* Build configuration list for PBXNativeTarget "Tristy" */;
@@ -379,10 +494,12 @@
 				BD1360612BFD359200468A01 /* Sources */,
 				BD1360622BFD359200468A01 /* Frameworks */,
 				BD1360632BFD359200468A01 /* Resources */,
+				0148F3E730D78AAF00FAEF47 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				0148F3E530D78AAF00FAEF47 /* PBXTargetDependency */,
 			);
 			name = Tristy;
 			productName = Tristy;
@@ -396,9 +513,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1540;
+				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					0148F3CF30D78AAE00FAEF47 = {
+						CreatedOnToolsVersion = 27.0;
+					};
 					BD1360642BFD359200468A01 = {
 						CreatedOnToolsVersion = 15.4;
 					};
@@ -423,11 +543,19 @@
 			projectRoot = "";
 			targets = (
 				BD1360642BFD359200468A01 /* Tristy */,
+				0148F3CF30D78AAE00FAEF47 /* TristyWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		0148F3CE30D78AAE00FAEF47 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BD1360632BFD359200468A01 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -440,13 +568,32 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0148F3CC30D78AAE00FAEF47 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0148F40630D78E5500FAEF47 /* Grocery.swift in Sources */,
+				0148F3F430D78BAB00FAEF47 /* GroceryImportance.swift in Sources */,
+				0148F3F130D78B7F00FAEF47 /* SortOrder.swift in Sources */,
+				0148F3F030D78B6F00FAEF47 /* GroceryStore.swift in Sources */,
+				0148F3F230D78B9A00FAEF47 /* Symbols.swift in Sources */,
+				0148F41A30D8B0B900FAEF47 /* OpenAddGroceryIntent.swift in Sources */,
+				0148F40730D78E6400FAEF47 /* GroceryCategory.swift in Sources */,
+				0148F3ED30D78B3C00FAEF47 /* SharedContainer.swift in Sources */,
+				0148F3F330D78BA400FAEF47 /* GroceryList.swift in Sources */,
+				0148F40930D78F9C00FAEF47 /* AddGroceryIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BD1360612BFD359200468A01 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				01377A982F9716A800820B9C /* StoresFilterMenu.swift in Sources */,
 				01CC18C22DFBD19000BCD8A5 /* ShoppingListView.swift in Sources */,
+				0148F41B30D8B0B900FAEF47 /* OpenAddGroceryIntent.swift in Sources */,
 				01C0441F2E04E8E400B51C2E /* GroceryCategory.swift in Sources */,
+				0148F40830D78E8500FAEF47 /* Grocery+findForID.swift in Sources */,
 				01CBC5B62DFB992A00E5B891 /* TristyPasteButton.swift in Sources */,
 				0158DBF23003C75C00FD3676 /* AppView.swift in Sources */,
 				0175FB482F6F3DD00020E3F6 /* AddBarSuggestions.swift in Sources */,
@@ -503,7 +650,82 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		0148F3E530D78AAF00FAEF47 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0148F3CF30D78AAE00FAEF47 /* TristyWidgetExtension */;
+			targetProxy = 0148F3E430D78AAF00FAEF47 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		0148F3E830D78AAF00FAEF47 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = TristyWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 27;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TristyWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TristyWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.frank.TristyGroceries.TristyWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0148F3E930D78AAF00FAEF47 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = TristyWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 27;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TristyWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TristyWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.frank.TristyGroceries.TristyWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		BD1360722BFD359300468A01 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -631,7 +853,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Tristy/Tristy.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 26;
+				CURRENT_PROJECT_VERSION = 27;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Tristy/Preview Content\"";
 				ENABLE_APP_SANDBOX = YES;
@@ -653,6 +875,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Tristy;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -668,7 +891,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 2.1;
+				MARKETING_VERSION = 2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.frank.TristyGroceries;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -688,7 +911,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Tristy/Tristy.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 26;
+				CURRENT_PROJECT_VERSION = 27;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Tristy/Preview Content\"";
 				ENABLE_APP_SANDBOX = YES;
@@ -710,6 +933,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Tristy;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -725,7 +949,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 2.1;
+				MARKETING_VERSION = 2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.frank.TristyGroceries;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -741,6 +965,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0148F3EB30D78AAF00FAEF47 /* Build configuration list for PBXNativeTarget "TristyWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0148F3E830D78AAF00FAEF47 /* Debug */,
+				0148F3E930D78AAF00FAEF47 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		BD1360602BFD359200468A01 /* Build configuration list for PBXProject "Tristy" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -789,6 +1022,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		0148F3F530D78CD200FAEF47 /* SymbolPicker */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 01F31D902E11F13800AE8B14 /* XCRemoteSwiftPackageReference "SymbolPicker" */;
+			productName = SymbolPicker;
+		};
 		01660B7C2E0348B300B5B695 /* AttributedTextEditor */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 01660B7B2E0348B300B5B695 /* XCRemoteSwiftPackageReference "AttributedTextEditor" */;

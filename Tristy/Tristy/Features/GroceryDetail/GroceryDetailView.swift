@@ -716,20 +716,20 @@ struct GroceryDetailView: View {
     }
 }
 
-#Preview(traits: .sampleData) {
-    BackgroundView()
-        .sheet(isPresented: .constant(true)) {
-            GroceryDetailView(
-                type: .single(
-                    Grocery(
-                        list: .active,
-                        title: "Crackers",
-                        completed: true,
-                        category: nil
-                    )
-                )
-            )
-        }
-}
+//#Preview(traits: .sampleData) {
+//    BackgroundView()
+//        .sheet(isPresented: .constant(true)) {
+//            GroceryDetailView(
+//                type: .single(
+//                    Grocery(
+//                        list: .active,
+//                        title: "Crackers",
+//                        completed: true,
+//                        category: nil
+//                    )
+//                )
+//            )
+//        }
+//}
 
 

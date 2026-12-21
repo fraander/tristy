@@ -10,8 +10,12 @@ import SwiftData
 
 nonisolated enum SharedContainer {
     static let container: ModelContainer = {
+        
+        let appGroupID = "group.com.frank.TristyGroceries"
+        
         let configuration = ModelConfiguration(
             isStoredInMemoryOnly: false,
+            groupContainer: .identifier(appGroupID),
             cloudKitDatabase: .automatic
         )
         
@@ -22,3 +26,5 @@ nonisolated enum SharedContainer {
         )
     }()
 }
+
+
