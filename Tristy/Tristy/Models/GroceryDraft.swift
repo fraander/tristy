@@ -34,7 +34,7 @@ struct GroceryDraft {
             workingImportance = existingGrocery.importanceEnum
             workingQuantity = existingGrocery.quantityOrEmpty
             workingUnits = existingGrocery.unitOrEmpty
-            workingNotes = AttributedString(existingGrocery.notesOrEmpty)
+            workingNotes = existingGrocery.notesOrEmpty
             workingCategory = existingGrocery.categoryEnum
     }
     
@@ -59,6 +59,6 @@ struct GroceryDraft {
     var workingImportance: GroceryImportance = .none
     var workingQuantity: Double = .zero
     var workingUnits: String = ""
-    var workingNotes: AttributedString = ""
+    var workingNotes: String = ""
     var workingCategory: GroceryCategory = .other
 }

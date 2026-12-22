@@ -5,6 +5,8 @@
 //  Created by frank on 12/20/26.
 //
 
+#if os(iOS)
+
 import ActivityKit
 import Foundation
 import SwiftUI
@@ -159,3 +161,5 @@ struct TristyWidgetLiveActivity: Widget {
         lastCompletedTitle: "Onions"
     )
 }
+
+#endif

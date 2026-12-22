@@ -76,7 +76,7 @@ struct GroceryListWidgetEntryView: View {
                 Link(destination: URL(string: "tristy://add-grocery")!) {
                     Image(systemName: "plus")
                         .font(.callout.weight(.semibold))
-                        .foregroundStyle(renderingMode == .accented ? Color.primary : Color.white)
+                        .foregroundStyle(renderingMode == .accented ? Color.primary : Color .white)
                         .frame(width: 30, height: 30)
                         .background(
                             Circle()

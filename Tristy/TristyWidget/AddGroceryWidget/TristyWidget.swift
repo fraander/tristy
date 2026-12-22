@@ -49,7 +49,11 @@ struct TristyWidget: Widget {
         }
         .configurationDisplayName("Add Grocery")
         .description("Quickly add an item to your Tristy shopping list.")
+        #if os(iOS)
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular])
+        #else
+        .supportedFamilies([.systemSmall])
+        #endif
     }
 }
 

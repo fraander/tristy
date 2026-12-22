@@ -27,13 +27,14 @@ struct CheckboxView: View {
             WidgetCenter.shared.reloadTimelines(ofKind: "GroceryListWidget")
             
             guard nowCompleted else { return }
-            
+            #if os(iOS)
             Task {
                 await GroceryLiveActivityManager.syncAfterCheckingOff(
                     remainingCount: remainingActiveCount,
                     completedTitle: title
                 )
             }
+            #endif
         }
         .symbolToggleEffect(grocery.isCompleted, activeVariant: .circle.fill, inactiveVariant: .circle)
         .labelStyle(.iconOnly)

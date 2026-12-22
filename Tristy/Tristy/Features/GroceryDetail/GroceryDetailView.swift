@@ -13,29 +13,32 @@ struct GroceryDetailView: View {
     @Environment(Router.self) var router
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) private var modelContext
-    
+
     #if os(iOS)
-    @Environment(\.editMode) var editMode
+        @Environment(\.editMode) var editMode
     #endif
-    
+
     var originalGroceries: [Grocery]
     @State var groceries: [GroceryDraft] = []
     let isBulkMode: Bool
-    
-    @Query(sort: [SortDescriptor(\GroceryStore.sortOrder, order: .forward)]) var stores: [GroceryStore]
-    
+
+    @Query(sort: [SortDescriptor(\GroceryStore.sortOrder, order: .forward)])
+    var stores: [GroceryStore]
+
     enum DetailViewTypes {
-        case bulk([Grocery]), single(Grocery), new
+        case bulk([Grocery])
+        case single(Grocery)
+        case new
     }
     init(type: DetailViewTypes) {
         switch type {
-            
+
         case .bulk(let g):
             _groceries = State(initialValue: g.map { GroceryDraft(from: $0) })
             self.originalGroceries = g
             self.isBulkMode = true
         case .single(let g):
-            _groceries = State(initialValue: [ GroceryDraft(from: g) ]
+            _groceries = State(initialValue: [GroceryDraft(from: g)]
             )
             self.originalGroceries = [g]
             self.isBulkMode = false
@@ -45,11 +48,10 @@ struct GroceryDetailView: View {
             self.isBulkMode = false
         }
     }
-    
+
     @State var showingDeleteConfirmation = false
-    @State var selection = AttributedTextSelection()
     @FocusState private var titleFocused: Bool
-    
+
     // MARK: - Consensus helpers for bulk editing
     var consensusCompleted: Bool? {
         let values = groceries.map { $0.workingCompleted }
@@ -75,7 +77,7 @@ struct GroceryDetailView: View {
         let values = groceries.map { $0.workingUnits }
         return values.allSatisfy { $0 == values.first } ? values.first : nil
     }
-    
+
     // Added consensus helpers for category, store, list to support bulk editing of these fields
     var consensusCategory: GroceryCategory? {
         let values = groceries.map { $0.workingCategory }
@@ -89,20 +91,20 @@ struct GroceryDetailView: View {
         let values = groceries.map { $0.workingList }
         return values.allSatisfy { $0 == values.first } ? values.first : nil
     }
-    
+
     // Consensus helper for notes (bulk editing support)
-    var consensusNotes: AttributedString? {
+    var consensusNotes: String? {
         let values = groceries.map { $0.workingNotes }
         return values.allSatisfy { $0 == values.first } ? values.first : nil
     }
-    
+
     var multipleTag: some View {
         Text("Multiple")
             .font(.caption)
             .italic()
             .foregroundStyle(.secondary)
     }
-    
+
     var propertiesSection: some View {
         Section {
             let completedBinding = Binding<Bool?> {
@@ -153,35 +155,47 @@ struct GroceryDetailView: View {
                     groceries[idx].hasChangedWorkingUnits = true
                 }
             }
-            
+
             LabeledContent {
                 HStack {
                     if completedBinding.wrappedValue == nil {
                         multipleTag
                     }
-                    Toggle("Completed", systemImage: Symbols.complete, isOn: Binding(
-                        get: { completedBinding.wrappedValue ?? false },
-                        set: { completedBinding.wrappedValue = $0 }
-                    ))
+                    Toggle(
+                        "Completed",
+                        systemImage: Symbols.complete,
+                        isOn: Binding(
+                            get: { completedBinding.wrappedValue ?? false },
+                            set: { completedBinding.wrappedValue = $0 }
+                        )
+                    )
                     .labelsHidden()
                 }
             } label: {
                 Label("Completed", systemImage: Symbols.complete)
                     .labelStyle(.tintedIcon(icon: .mint))
-                    .symbolToggleEffect(completedBinding.wrappedValue ?? false, activeVariant: .circle.fill, inactiveVariant: .circle)
+                    .symbolToggleEffect(
+                        completedBinding.wrappedValue ?? false,
+                        activeVariant: .circle.fill,
+                        inactiveVariant: .circle
+                    )
             }
-            
+
             HStack {
                 LabeledContent {
                     HStack {
                         if pinnedBinding.wrappedValue == nil {
                             multipleTag
                         }
-                        
-                        Toggle("Pinned", systemImage: Symbols.pinned, isOn: Binding(
-                            get: { pinnedBinding.wrappedValue ?? false },
-                            set: { pinnedBinding.wrappedValue = $0 }
-                        ))
+
+                        Toggle(
+                            "Pinned",
+                            systemImage: Symbols.pinned,
+                            isOn: Binding(
+                                get: { pinnedBinding.wrappedValue ?? false },
+                                set: { pinnedBinding.wrappedValue = $0 }
+                            )
+                        )
                         .labelsHidden()
                     }
                 } label: {
@@ -190,16 +204,20 @@ struct GroceryDetailView: View {
                         .symbolToggleEffect(pinnedBinding.wrappedValue ?? false)
                 }
             }
-            
+
             LabeledContent {
                 HStack {
                     if uncertainBinding.wrappedValue == nil {
                         multipleTag
                     }
-                    Toggle("Uncertain", systemImage: Symbols.uncertain, isOn: Binding(
-                        get: { uncertainBinding.wrappedValue ?? false },
-                        set: { uncertainBinding.wrappedValue = $0 }
-                    ))
+                    Toggle(
+                        "Uncertain",
+                        systemImage: Symbols.uncertain,
+                        isOn: Binding(
+                            get: { uncertainBinding.wrappedValue ?? false },
+                            set: { uncertainBinding.wrappedValue = $0 }
+                        )
+                    )
                     .labelsHidden()
                 }
             } label: {
@@ -207,59 +225,93 @@ struct GroceryDetailView: View {
                     .labelStyle(.tintedIcon(icon: .indigo))
                     .symbolToggleEffect(uncertainBinding.wrappedValue ?? false)
             }
-            
-            Picker(selection: Binding(
-                get: { importanceBinding.wrappedValue ?? GroceryImportance?.none },
-                set: { importanceBinding.wrappedValue = $0 }
-            )) {
+
+            Picker(
+                selection: Binding(
+                    get: {
+                        importanceBinding.wrappedValue
+                            ?? GroceryImportance?.none
+                    },
+                    set: { importanceBinding.wrappedValue = $0 }
+                )
+            ) {
                 ForEach(GroceryImportance.allCases) { importance in
                     Label(importance.name, systemImage: importance.symbolName)
                         .tag(importance)
                 }
-                
+
                 if importanceBinding.wrappedValue == nil {
                     multipleTag
-                        .tag(GroceryImportance?.none) // Generic parameter 'V' could not be inferred
+                        .tag(GroceryImportance?.none)  // Generic parameter 'V' could not be inferred
                 }
             } label: {
-                Label("Importance", systemImage: (importanceBinding.wrappedValue ?? .none).symbolName)
-                    .contentTransition(.symbolEffect)
-                    .labelStyle(.tintedIcon(icon: (importanceBinding.wrappedValue ?? .none).color))
+                Label(
+                    "Importance",
+                    systemImage: (importanceBinding.wrappedValue ?? .none)
+                        .symbolName
+                )
+                .contentTransition(.symbolEffect)
+                .labelStyle(
+                    .tintedIcon(
+                        icon: (importanceBinding.wrappedValue ?? .none).color
+                    )
+                )
             }
             .tint(.secondary)
-            
+
             LabeledContent {
                 HStack {
-                    
+
                     if consensusUnits == nil || consensusQuantity == nil {
                         multipleTag
                     }
-                        
-                    TextField("2", text: Binding<String>(
-                        get: {
-                            if let quantity = quantityBinding.wrappedValue, quantity != .zero {
-                                return formatDouble(quantity)
-                            } else {
-                                return ""
-                            }
-                        },
-                        set: { if let new = Double($0) { quantityBinding.wrappedValue = new } }
-                    ))
-                    .numbersOnly(Binding<String>(
-                        get: {
-                            if let quantity = quantityBinding.wrappedValue, quantity != .zero {
-                                return formatDouble(quantity)
-                            } else {
-                                return ""
-                            }
-                        },
-                        set: { if let new = Double($0) { quantityBinding.wrappedValue = new } }
-                    ), includeDecimal: true)
 
-                    TextField("cups", text: Binding<String>(
-                        get: { unitsBinding.wrappedValue ?? "" },
-                        set: { unitsBinding.wrappedValue = $0 }
-                    ))
+                    TextField(
+                        "2",
+                        text: Binding<String>(
+                            get: {
+                                if let quantity = quantityBinding.wrappedValue,
+                                    quantity != .zero
+                                {
+                                    return formatDouble(quantity)
+                                } else {
+                                    return ""
+                                }
+                            },
+                            set: {
+                                if let new = Double($0) {
+                                    quantityBinding.wrappedValue = new
+                                }
+                            }
+                        )
+                    )
+                    .numbersOnly(
+                        Binding<String>(
+                            get: {
+                                if let quantity = quantityBinding.wrappedValue,
+                                    quantity != .zero
+                                {
+                                    return formatDouble(quantity)
+                                } else {
+                                    return ""
+                                }
+                            },
+                            set: {
+                                if let new = Double($0) {
+                                    quantityBinding.wrappedValue = new
+                                }
+                            }
+                        ),
+                        includeDecimal: true
+                    )
+
+                    TextField(
+                        "cups",
+                        text: Binding<String>(
+                            get: { unitsBinding.wrappedValue ?? "" },
+                            set: { unitsBinding.wrappedValue = $0 }
+                        )
+                    )
                     .autocorrectionDisabled()
                 }
                 .frame(maxWidth: 100)
@@ -277,9 +329,9 @@ struct GroceryDetailView: View {
         } header: {
             HStack {
                 Text("Properties")
-                
+
                 Spacer()
-                
+
                 if hasSetProperties {
                     Button(
                         "Reset",
@@ -296,12 +348,12 @@ struct GroceryDetailView: View {
         }
         .transition(.move(edge: .top))
     }
-    
+
     @State var animationAngle: CGFloat = 0.0
-    
+
     var grocerySection: some View {
         Group {
-            
+
             let titleBinding = Binding<String> {
                 groceries.first?.workingTitle ?? ""
             } set: { newValue in
@@ -310,12 +362,12 @@ struct GroceryDetailView: View {
                     groceries[index].hasChangedWorkingTitle = true
                 }
             }
-            
+
             if !isBulkMode {
                 TextField("Title", text: titleBinding)
                     .focused($titleFocused)
             }
-            
+
             // Using consensus bindings for bulk editing support for category, store, and list.
             let categoryBinding = Binding<GroceryCategory?> {
                 consensusCategory
@@ -325,11 +377,15 @@ struct GroceryDetailView: View {
                     groceries[index].hasChangedWorkingCategory = true
                 }
             }
-            
-            Picker(selection: Binding(
-                get: { categoryBinding.wrappedValue ?? GroceryCategory?.none },
-                set: { categoryBinding.wrappedValue = $0 }
-            )) {
+
+            Picker(
+                selection: Binding(
+                    get: {
+                        categoryBinding.wrappedValue ?? GroceryCategory?.none
+                    },
+                    set: { categoryBinding.wrappedValue = $0 }
+                )
+            ) {
                 ForEach(GroceryCategory.allCases) { category in
                     if category == .other {
                         Divider()
@@ -339,11 +395,11 @@ struct GroceryDetailView: View {
                         systemImage: category.symbolName
                     )
                     #if os(iOS)
-                    .tint(category.color)
+                        .tint(category.color)
                     #endif
                     .symbolVariant(.fill)
                     .tag(category)
-                    
+
                     if categoryBinding.wrappedValue == nil {
                         Label(
                             "Multiple",
@@ -357,24 +413,37 @@ struct GroceryDetailView: View {
                 Label {
                     Text("Category")
                 } icon: {
-                    Image(systemName: categoryBinding.wrappedValue?.symbolName ?? GroceryCategory.other.symbolName)
-                        .contentTransition(.symbolEffect)
+                    Image(
+                        systemName: categoryBinding.wrappedValue?.symbolName
+                            ?? GroceryCategory.other.symbolName
+                    )
+                    .contentTransition(.symbolEffect)
                 }
                 .animation(
                     .linear(duration: 1.5).repeatForever(autoreverses: false),
                     value: animationAngle
                 )
-                .labelStyle(.tintedIcon(icon: categoryBinding.wrappedValue?.color ?? GroceryCategory.other.color))
+                .labelStyle(
+                    .tintedIcon(
+                        icon: categoryBinding.wrappedValue?.color
+                            ?? GroceryCategory.other.color
+                    )
+                )
             }
             .tint(.secondary)
-            
-            let nilStore = GroceryStore(name: "Multiple", symbolName: "ellipsis", color: .secondary)
+
+            let nilStore = GroceryStore(
+                name: "Multiple",
+                symbolName: "ellipsis",
+                color: .secondary
+            )
             var storeBinding: Binding<GroceryStore?> {
                 Binding(
                     get: {
                         if hasConsensusStore {
                             let values = groceries.map { $0.workingStore }
-                            return values.allSatisfy { $0 == values.first } ? values.first ?? nil : nil
+                            return values.allSatisfy { $0 == values.first }
+                                ? values.first ?? nil : nil
                         } else {
                             return nilStore
                         }
@@ -387,41 +456,46 @@ struct GroceryDetailView: View {
                     }
                 )
             }
-            
+
             Picker(selection: storeBinding) {
                 Label("None", systemImage: Symbols.none)
                     .tint(.secondary)
                     .tag(nil as GroceryStore?)
-                
+
                 Divider()
-                
+
                 ForEach(stores) { store in
                     Label(store.nameOrEmpty, systemImage: store.symbolOrDefault)
-                    #if os(iOS)
-                        .tint(store.colorOrDefault)
-                    #endif
+                        #if os(iOS)
+                            .tint(store.colorOrDefault)
+                        #endif
                         .tag(store as GroceryStore?)
                 }
-                
-                Label(nilStore.nameOrEmpty, systemImage: nilStore.symbolOrDefault)
-#if os(iOS)
+
+                Label(
+                    nilStore.nameOrEmpty,
+                    systemImage: nilStore.symbolOrDefault
+                )
+                #if os(iOS)
                     .tint(nilStore.colorOrDefault)
                 #endif
-                    .tag(nilStore as GroceryStore?)
+                .tag(nilStore as GroceryStore?)
             } label: {
                 Label(
                     "Store",
-                    systemImage: storeBinding.wrappedValue?.symbolOrDefault ?? Symbols.none
+                    systemImage: storeBinding.wrappedValue?.symbolOrDefault
+                        ?? Symbols.none
                 )
                 .contentTransition(.symbolEffect)
                 .labelStyle(
                     .tintedIcon(
-                        icon: storeBinding.wrappedValue?.colorOrDefault ?? .secondary
+                        icon: storeBinding.wrappedValue?.colorOrDefault
+                            ?? .secondary
                     )
                 )
             }
             .tint(.secondary)
-            
+
             let listBinding = Binding<GroceryList?> {
                 consensusList
             } set: { newValue in
@@ -430,49 +504,59 @@ struct GroceryDetailView: View {
                     groceries[index].hasChangedWorkingList = true
                 }
             }
-            
-            Picker(selection: Binding(
-                get: { listBinding.wrappedValue ?? .active },
-                set: { listBinding.wrappedValue = $0 }
-            )) {
+
+            Picker(
+                selection: Binding(
+                    get: { listBinding.wrappedValue ?? .active },
+                    set: { listBinding.wrappedValue = $0 }
+                )
+            ) {
                 ForEach(GroceryList.allCases) { list in
                     Label(list.name, systemImage: list.symbolName)
-                    #if os(iOS)
-                        .tint(list.color)
-                    #endif
+                        #if os(iOS)
+                            .tint(list.color)
+                        #endif
                         .tag(list)
                 }
             } label: {
-                Label("List", systemImage: listBinding.wrappedValue?.symbolName ?? GroceryList.active.symbolName)
-                    .contentTransition(.symbolEffect)
-                    .labelStyle(.tintedIcon(icon: listBinding.wrappedValue?.color ?? GroceryList.active.color))
+                Label(
+                    "List",
+                    systemImage: listBinding.wrappedValue?.symbolName
+                        ?? GroceryList.active.symbolName
+                )
+                .contentTransition(.symbolEffect)
+                .labelStyle(
+                    .tintedIcon(
+                        icon: listBinding.wrappedValue?.color
+                            ?? GroceryList.active.color
+                    )
+                )
             }
             .tint(.secondary)
         }
     }
-    
+
     var placeholderText: String {
-#if os(iOS)
-        "You can use Markdown here. ..."
-#else
-        ""
-#endif
+        #if os(iOS)
+            "You can use Markdown here. ..."
+        #else
+            ""
+        #endif
     }
-    
+
     var contents: some View {
         Group {
             Section("Grocery") {
                 grocerySection
             }
-            
+
             if (groceries.first?.workingList ?? .active) == .active {
                 propertiesSection
             }
-            
-            
+
             Section {
                 // Using consensus binding for notes to support bulk editing
-                let notesBinding = Binding<AttributedString> {
+                let notesBinding: Binding<String> = .init {
                     consensusNotes ?? ""
                 } set: { newValue in
                     groceries.indices.forEach { idx in
@@ -480,28 +564,28 @@ struct GroceryDetailView: View {
                         groceries[idx].hasChangedWorkingNotes = true
                     }
                 }
+
                 ComposerTextEditorView(
                     text: notesBinding,
-                    selection: $selection,
                     placeholder: placeholderText
                 )
                 .frame(minHeight: 160)
-#if os(macOS)
-                .padding(5)
-                .background {
-                    Color.systemGroupedBackground
-                }
-                .overlay {
-                    RoundedRectangle(cornerRadius: 5.0)
+                #if os(macOS)
+                    .padding(5)
+                    .background {
+                        Color.systemGroupedBackground
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 5.0)
                         .stroke(.gray, lineWidth: 0.5)
                         .fill(.clear)
-                }
-#endif
+                    }
+                #endif
             } header: {
                 HStack {
                     Text("Notes")
                     Spacer()
-                    
+
                     if hasSetNotes {
                         Button("Reset", systemImage: Symbols.reset) {
                             groceries.indices.forEach { idx in
@@ -517,13 +601,13 @@ struct GroceryDetailView: View {
                 .frame(height: 24)
                 .animation(.easeInOut, value: hasSetNotes)
             }
-            
+
             Button(role: .destructive) { showingDeleteConfirmation = true }
                 .labelStyle(.tintedIcon(icon: .red, text: .primary))
-            #if os(macOS)
-                .buttonStyle(.borderedProminent)
-                .tint(.pink)
-            #endif
+                #if os(macOS)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.pink)
+                #endif
                 .confirmationDialog(
                     "Are you sure you would like to delete?",
                     isPresented: $showingDeleteConfirmation,
@@ -535,7 +619,7 @@ struct GroceryDetailView: View {
                 }
         }
     }
-    
+
     var toolbar: some ToolbarContent {
         Group {
             ToolbarItem(placement: .cancellationAction) {
@@ -543,7 +627,7 @@ struct GroceryDetailView: View {
                 Button(role: .cancel) { dismiss() }
                     .keyboardShortcut(.cancelAction)
             }
-            
+
             ToolbarItem(placement: .confirmationAction) {
                 Button(role: .confirm) {
                     saveChanges()
@@ -551,51 +635,68 @@ struct GroceryDetailView: View {
                 .disabled((groceries.first?.workingTitle.isEmpty ?? true))
                 .keyboardShortcut(.defaultAction)
             }
-            
+
             ToolbarItem(placement: .principal) {
-                Text(isBulkMode ? "Edit (Bulk)" : (originalGroceries.isEmpty ? "Create" : "Edit"))
+                Text(
+                    isBulkMode
+                        ? "Edit (Bulk)"
+                        : (originalGroceries.isEmpty ? "Create" : "Edit")
+                )
             }
         }
     }
-    
+
     var body: some View {
-#if os(iOS)
-        NavigationView {
-            Form {
-                contents
+        #if os(iOS)
+            NavigationView {
+                Form {
+                    contents
+                }
+                .formStyle(.grouped)
+                .toolbar { toolbar }
+                .animation(
+                    .easeInOut,
+                    value: (groceries.first?.workingList ?? .active) == .active
+                )
             }
-            .formStyle(.grouped)
+            .defaultFocus($titleFocused, true)
+        #elseif os(macOS)
+            ScrollView {
+                VStack(alignment: .leading) { contents }
+                    .padding()
+                    .padding()
+                    .padding()
+            }
+            .background {
+                BackgroundView()
+            }
             .toolbar { toolbar }
-            .animation(.easeInOut, value: (groceries.first?.workingList ?? .active) == .active)
-        }
-        .defaultFocus($titleFocused, true)
-#elseif os(macOS)
-        ScrollView {
-            VStack(alignment: .leading) { contents }
-                .padding()
-                .padding()
-                .padding()
-        }
-        .background {
-            BackgroundView()
-        }
-        .toolbar { toolbar }
-        .animation(.easeInOut, value: (groceries.first?.workingList ?? .active) == .active)
-        .frame(minWidth: 520, maxWidth: .infinity,
-               minHeight: 420, maxHeight: .infinity)
-        .defaultFocus($titleFocused, true)
-#endif
+            .animation(
+                .easeInOut,
+                value: (groceries.first?.workingList ?? .active) == .active
+            )
+            .frame(
+                minWidth: 520,
+                maxWidth: .infinity,
+                minHeight: 420,
+                maxHeight: .infinity
+            )
+            .defaultFocus($titleFocused, true)
+        #endif
     }
-    
-    var hasSetNotes: Bool { !(groceries.first?.workingNotes.characters.isEmpty ?? true) }
-    
+
+    var hasSetNotes: Bool {
+        !(groceries.first?.workingNotes.isEmpty ?? true)
+    }
+
     var hasSetProperties: Bool {
         guard let g = groceries.first else { return false }
-        return !(g.workingCompleted == false && g.workingUncertain == false
-          && g.workingImportance == .none && g.workingPinned == false
-          && g.workingQuantity == 0 && g.workingUnits.isEmpty)
+        return
+            !(g.workingCompleted == false && g.workingUncertain == false
+            && g.workingImportance == .none && g.workingPinned == false
+            && g.workingQuantity == 0 && g.workingUnits.isEmpty)
     }
-    
+
     func resetProperties() {
         groceries.indices.forEach { idx in
             // Properties
@@ -611,7 +712,7 @@ struct GroceryDetailView: View {
             groceries[idx].hasChangedWorkingQuantity = true
             groceries[idx].workingUnits = ""
             groceries[idx].hasChangedWorkingUnits = true
-            
+
             // Core fields
             groceries[idx].workingTitle = ""
             groceries[idx].hasChangedWorkingTitle = true
@@ -623,19 +724,19 @@ struct GroceryDetailView: View {
             groceries[idx].hasChangedWorkingCategory = true
         }
     }
-    
+
     func resetNotes() {
         groceries.indices.forEach { idx in
             groceries[idx].workingNotes = ""
             groceries[idx].hasChangedWorkingNotes = true
         }
     }
-    
+
     func formatDouble(_ value: Double) -> String {
         let str = String(value)
         return str.hasSuffix(".0") ? String(str.dropLast(2)) : str
     }
-    
+
     func delete() {
         if isBulkMode {
             originalGroceries.forEach { modelContext.delete($0) }
@@ -645,16 +746,18 @@ struct GroceryDetailView: View {
         let _ = try? modelContext.save()
         dismiss()
     }
-    
+
     func saveChanges() {
         if originalGroceries.isEmpty {
             // create new from first draft
             if let d = groceries.first {
                 let g = Grocery(
                     list: d.workingList,
-                    title: d.workingTitle.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines),
+                    title: d.workingTitle.trimmingCharacters(
+                        in: CharacterSet.whitespacesAndNewlines
+                    ),
                     completed: d.workingCompleted,
-                    notes: String(d.workingNotes.characters),
+                    notes: d.workingNotes,
                     certainty: d.workingUncertain,
                     importance: d.workingImportance,
                     pinned: d.workingPinned,
@@ -670,17 +773,19 @@ struct GroceryDetailView: View {
             if let d = groceries.first {
                 originalGroceries.forEach { g in
                     if d.hasChangedWorkingTitle {
-                        g.title = d.workingTitle.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
+                        g.title = d.workingTitle.trimmingCharacters(
+                            in: CharacterSet.whitespacesAndNewlines
+                        )
                     }
-                    
+
                     if d.hasChangedWorkingList {
                         g.setList(d.workingList)
                     }
-                    
+
                     if d.hasChangedWorkingStore {
                         g.store = d.workingStore
                     }
-                    
+
                     // apply only fields that changed in the draft
                     if d.hasChangedWorkingCompleted {
                         g.setCompleted(to: d.workingCompleted)
@@ -701,7 +806,7 @@ struct GroceryDetailView: View {
                         g.unit = d.workingUnits
                     }
                     if d.hasChangedWorkingNotes {
-                        g.notes = String(d.workingNotes.characters)
+                        g.notes = d.workingNotes
                     }
                     if d.hasChangedWorkingCategory {
                         g.setCategory(to: d.workingCategory)
@@ -731,5 +836,3 @@ struct GroceryDetailView: View {
 //            )
 //        }
 //}
-
-

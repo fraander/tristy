@@ -50,10 +50,12 @@ struct ToggleGroceryIntent: AppIntent {
             return !trimmed.isEmpty
         }.count
         
+        #if os(iOS)
         await GroceryLiveActivityManager.syncAfterCheckingOff(
             remainingCount: remainingActiveCount,
             completedTitle: completedTitle?.isEmpty == false ? completedTitle : nil
         )
+        #endif
         
         WidgetCenter.shared.reloadTimelines(ofKind: "GroceryListWidget")
         return .result()
